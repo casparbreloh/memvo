@@ -1,0 +1,38 @@
+{
+  "name": "memvo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cf-typegen": "wrangler types",
+    "check": "bun run --sequential \"format\" \"lint\" \"typecheck\"",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply memvo-dev --env development --remote",
+    "db:studio": "drizzle-kit studio",
+    "deploy": "bun run --sequential \"wrangler d1 migrations apply memvo --env production --remote\" \"wrangler deploy --env production\"",
+    "dev": "bun run --parallel \"wrangler dev --env development\" \"dev:*\"",
+    "dev:macos": "cd macos && swift run",
+    "format": "bun run --sequential \"oxfmt .\" \"format:*\"",
+    "format:macos": "cd macos && swiftformat .",
+    "lint": "bun run --sequential \"oxlint .\" \"lint:*\"",
+    "lint:macos": "cd macos && swiftlint",
+    "typecheck": "bun run --sequential \"tsc --noEmit\" \"typecheck:*\"",
+    "typecheck:macos": "cd macos && swift build"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.0",
+    "ai": "^6.0.105",
+    "drizzle-orm": "^0.45.1",
+    "hono": "^4.7.10",
+    "libsql": "^0.5.22",
+    "workers-ai-provider": "^3.1.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.4",
+    "drizzle-kit": "^0.31.9",
+    "oxfmt": "^0.35.0",
+    "oxlint": "^1.50.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.69.0"
+  }
+}

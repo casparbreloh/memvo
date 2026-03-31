@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1772318153929,
+      "tag": "0000_hot_ted_forrester",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1772318200000,
+      "tag": "0001_broad_prima",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1772318300000,
+      "tag": "0002_rename_memories_to_facts",
+      "breakpoints": true
+    }
+  ]
+}

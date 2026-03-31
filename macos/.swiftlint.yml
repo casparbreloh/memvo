@@ -1,0 +1,22 @@
+opt_in_rules:
+  - force_try
+  - force_unwrapping
+  - implicit_return
+  - implicit_optional_initialization
+  - trailing_whitespace
+  - vertical_whitespace
+
+analyzer_rules:
+  - unused_import
+
+disabled_rules:
+  - todo
+  - trailing_comma
+  - identifier_name
+
+line_length:
+  warning: 150
+  error: 200
+
+excluded:
+  - .build

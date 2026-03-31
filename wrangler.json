@@ -1,0 +1,80 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "memvo",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-02-01",
+  "env": {
+    "development": {
+      "ai": {
+        "binding": "AI",
+        "remote": true
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "memvo-dev",
+          "database_id": "2610d5ed-d567-4cc4-a324-c77385a5a909",
+          "migrations_dir": "./src/db/migrations",
+          "remote": true
+        }
+      ],
+      "vectorize": [
+        {
+          "binding": "VECTORIZE",
+          "index_name": "memvo-memories",
+          "remote": true
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "STT_SESSION",
+            "class_name": "SttSession"
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "tag": "v1",
+          "new_sqlite_classes": ["SttSession"]
+        }
+      ]
+    },
+    "production": {
+      "ai": {
+        "binding": "AI",
+        "remote": true
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "memvo",
+          "database_id": "fda33932-90b8-46c8-89cc-e0bef7d92360",
+          "migrations_dir": "./src/db/migrations",
+          "remote": true
+        }
+      ],
+      "vectorize": [
+        {
+          "binding": "VECTORIZE",
+          "index_name": "memvo-memories",
+          "remote": true
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "STT_SESSION",
+            "class_name": "SttSession"
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "tag": "v1",
+          "new_sqlite_classes": ["SttSession"]
+        }
+      ]
+    }
+  }
+}
